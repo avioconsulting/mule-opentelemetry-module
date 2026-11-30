@@ -1,0 +1,32 @@
+name: AI Maintenance
+# Commands (@claude triage|analyze|fix|implement) are routed by the shared workflow.
+# Cosmetic run title (for example "analyze #42"). Only a calling workflow can set run-name,
+# and expressions cannot split the comment, so the command names are listed here.
+# Routing and authorization are done by the shared workflow; see its README.
+run-name: >-
+  ${{
+    (github.event_name == 'issues' && format('triage #{0}', github.event.issue.number)) ||
+    (startsWith(github.event.comment.body, '@claude triage') && format('triage #{0}', github.event.issue.number)) ||
+    (startsWith(github.event.comment.body, '@claude analyze') && format('analyze #{0}', github.event.issue.number)) ||
+    (startsWith(github.event.comment.body, '@claude fix') && format('fix #{0}', github.event.issue.number)) ||
+    (startsWith(github.event.comment.body, '@claude implement') && format('implement #{0}', github.event.issue.number)) ||
+    format('comment #{0}', github.event.issue.number)
+  }}
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+jobs:
+  AI:
+    uses: avioconsulting/shared-workflows/.github/workflows/ai-maintenance.yml@main
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    secrets:
+      JFROG_USER: ${{ secrets.JFROG_USER }}
+      JFROG_PASSWORD: ${{ secrets.JFROG_PASSWORD }}
