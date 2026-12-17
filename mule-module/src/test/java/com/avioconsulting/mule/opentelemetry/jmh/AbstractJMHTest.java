@@ -17,6 +17,7 @@ import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 import org.openjdk.jmh.runner.options.TimeValue;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -95,6 +96,11 @@ public abstract class AbstractJMHTest {
     @Override
     public Map<String, TypedValue<?>> getVariables() {
       return variables;
+    }
+
+    @Override
+    public Map<String, TypedValue<?>> getParameters() {
+      return Collections.emptyMap();
     }
 
     @Override

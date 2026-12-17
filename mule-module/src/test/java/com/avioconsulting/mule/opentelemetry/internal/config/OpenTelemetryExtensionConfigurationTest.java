@@ -229,7 +229,7 @@ public class OpenTelemetryExtensionConfigurationTest extends AbstractInternalTes
       assertThat(secondTraceId).isNotEqualTo(firstTraceId);
       completeBatchAndFlush(second, secondBatch);
       verify(secondRegistry, atLeastOnce()).findComponentByLocation("batch-job/steps/0");
-      verifyZeroInteractions(firstRegistry);
+      verifyNoInteractions(firstRegistry);
       assertBatchParents(secondTraceId, "shared-id");
       assertThat(first.getTransactionStore().getTransactionContext("shared-id", null).getTraceId())
           .isEqualTo(firstTraceId);
@@ -274,7 +274,7 @@ public class OpenTelemetryExtensionConfigurationTest extends AbstractInternalTes
       assertThat(newTraceId).isNotEqualTo(oldTraceId);
       completeBatchAndFlush(replacement, replacementBatch);
       verify(newRegistry, atLeastOnce()).findComponentByLocation("batch-job/steps/0");
-      verifyZeroInteractions(oldRegistry);
+      verifyNoInteractions(oldRegistry);
       assertBatchParents(newTraceId, "in-flight-id");
       assertThat(DelegatedLoggingSpanTestExporter.spanQueue)
           .extracting(DelegatedLoggingSpanTestExporter.Span::getTraceId).doesNotContain(oldTraceId);

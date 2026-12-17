@@ -12,6 +12,7 @@ import org.mule.runtime.api.metadata.TypedValue;
 import org.mule.runtime.api.security.Authentication;
 
 import java.time.Instant;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -65,6 +66,11 @@ public class TestInterceptionEvent implements InterceptionEvent {
   @Override
   public Map<String, TypedValue<?>> getVariables() {
     return variables;
+  }
+
+  @Override
+  public Map<String, TypedValue<?>> getParameters() {
+    return Collections.emptyMap();
   }
 
   @Override

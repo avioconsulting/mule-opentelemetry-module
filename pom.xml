@@ -10,7 +10,7 @@
 
   <groupId>com.avioconsulting.mule</groupId>
   <artifactId>mule-opentelemetry-module-parent</artifactId>
-  <version>2.12.1-SNAPSHOT</version>
+  <version>2.13.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>${project.groupId}:${project.artifactId}</name>
@@ -40,7 +40,9 @@
 
   <modules>
     <module>api</module>
-    <module>batch-legacy-adapter</module>
+    <!--    Beginning 2.13.x, the Mule baseline version is 4.6.6, so the legacy adapter is no longer needed and supported.-->
+    <!--    2.12.x can still use equivalent version of legacy adapter.-->
+    <!--    <module>batch-legacy-adapter</module>-->
     <module>batch-runtime-adapter</module>
     <module>mule-module</module>
   </modules>

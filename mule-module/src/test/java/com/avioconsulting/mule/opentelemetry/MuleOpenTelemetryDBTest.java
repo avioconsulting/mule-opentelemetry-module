@@ -39,7 +39,7 @@ public class MuleOpenTelemetryDBTest extends AbstractMuleArtifactTraceTest {
             .isNotEmpty()
             .anySatisfy(span -> assertThat(span)
                 .extracting("spanName", "spanKind")
-                .containsOnly("init-db", "INTERNAL"));
+                .containsOnly("init-db", "SERVER"));
       });
       DelegatedLoggingSpanTestExporter.spanQueue.clear();
       dbInitialized = true;
