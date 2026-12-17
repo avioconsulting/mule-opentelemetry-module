@@ -17,6 +17,9 @@ http://www.mulesoft.org/schema/mule/spring http://www.mulesoft.org/schema/mule/s
 		</http:default-headers>
 	</http:request-config>
 	<opentelemetry:config name="OpenTelemetry_Config" doc:name="OpenTelemetry Config" doc:id="91477cb5-36f7-48ad-90b7-c339af87b408" serviceName="api-app-1">
+		<opentelemetry:resource-attributes >
+			<opentelemetry:attribute key="mule.env" value="Dev" />
+		</opentelemetry:resource-attributes>
 		<opentelemetry:exporter >
 			<opentelemetry:otlp-exporter collectorEndpoint="http://localhost:55681/v1" protocol="HTTP_PROTOBUF" >
  				<opentelemetry:headers >
@@ -24,9 +27,6 @@ http://www.mulesoft.org/schema/mule/spring http://www.mulesoft.org/schema/mule/s
 				</opentelemetry:headers>
 			</opentelemetry:otlp-exporter>
 		</opentelemetry:exporter>
-		<opentelemetry:resource-attributes >
-			<opentelemetry:attribute key="mule.env" value="Dev" />
-		</opentelemetry:resource-attributes>
 	</opentelemetry:config>
 	
 	<flow name="mule-opentelemetry-app-2Flow" doc:id="ddcac188-d00c-4614-ba69-5deef8575938" >

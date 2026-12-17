@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<!-- Replaces the former Anypoint MQ subscriber: receives messages from app-1 over HTTP. -->
+	<flow name="http-messaging-receiveFlow" doc:id="63b1f87a-16ba-4d59-a17e-5cdf9f278763" >
+		<http:listener doc:name="Listener" doc:id="7f4b30f5-2be5-4678-aedd-8ca0752aa664" config-ref="HTTP_Listener_config" path="/messages" allowedMethods="POST"/>
+		<logger level="INFO" doc:name="Logger" doc:id="c84cb73c-98b7-4c07-b417-8c819cb365d5" message="#[output application/java --- 'Received message: id=' ++ (payload.id as String) ++ ' traceparent=' ++ (attributes.headers.traceparent default 'none')]"/>
+		<set-payload value="Message received in App2" doc:name="Set Payload" doc:id="9a1b2c3d-0000-4000-8000-000000000001" />
+	</flow>
+</mule>

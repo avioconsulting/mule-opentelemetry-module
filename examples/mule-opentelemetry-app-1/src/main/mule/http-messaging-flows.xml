@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<!-- Replaces the former Anypoint MQ publish: sends the message to app-2 over HTTP.
+	     HTTP_Request_configuration_App2 adds the traceparent header from OTEL_TRACE_CONTEXT. -->
+	<flow name="http-messaging-publishFlow" doc:id="8ac5b3aa-e00d-44c5-9114-6e8b1a593e25" >
+		<http:listener doc:name="Listener" doc:id="af2c890c-0866-4893-84ef-8fe91914ecf7" config-ref="HTTP_Listener_config" path="/test/messaging/publish"/>
+		<set-payload value="#[output application/json --- {id: random()}]" doc:name="Set Payload" doc:id="f9f160b9-4325-4c52-8ac8-a94eb3bd2045" />
+		<http:request method="POST" doc:name="Send Message to App2" doc:id="8e707130-9ead-4dac-a31e-f7bcb5ce7740" config-ref="HTTP_Request_configuration_App2" path="/messages"/>
+	</flow>
+</mule>

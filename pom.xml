@@ -40,7 +40,7 @@
 
   <modules>
     <module>api</module>
-    <!--    Beginning 2.13.x, the Mule baseline version is 4.6.6, so the legacy adapter is no longer needed and supported.-->
+    <!--    Beginning 2.13.x, the Mule baseline version is 4.6.5, so the legacy adapter is no longer needed and supported.-->
     <!--    2.12.x can still use equivalent version of legacy adapter.-->
     <!--    <module>batch-legacy-adapter</module>-->
     <module>batch-runtime-adapter</module>
@@ -58,11 +58,10 @@
     <maven.compiler.target>8</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- The minimum mule runtime api targeted -->
-    <mule-api.version>1.3.0</mule-api.version>
+    <mule-api.version>1.6.5</mule-api.version>
     <!-- Batch EE version must be the one compatible with mule-api.version above -->
-    <mule-module-batch-ee.version>4.3.0</mule-module-batch-ee.version>
+    <mule-module-batch-ee.version>4.6.5</mule-module-batch-ee.version>
     <!-- Test dependencies versions -->
-    <junit-jupiter.version>5.9.2</junit-jupiter.version>
     <junit.version>4.13.2</junit.version>
     <assertj.version>3.27.7</assertj.version>
     <mockito.version>4.8.1</mockito.version>
