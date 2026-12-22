@@ -13,7 +13,7 @@ on:
 
 jobs:
   Build-Maven:
-    uses: avioconsulting/shared-workflows/.github/workflows/maven-build.yml@main
+    uses: avioconsulting/shared-workflows/.github/workflows/maven-build.yml@fix/maven-build-install
     secrets: inherit
     with:
       include-avio-jfrog-repo: true
