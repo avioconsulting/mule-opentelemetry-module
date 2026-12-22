@@ -74,3 +74,4 @@ out/
 
 # Local implementation plans
 /implementation-plans/
+**/.flattened-pom.xml

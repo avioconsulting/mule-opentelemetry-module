@@ -51,7 +51,7 @@ import static org.assertj.core.api.Assertions.assertThat;
     com.avioconsulting.mule.opentelemetry.internal.auth.oauth2.MuleOAuth2TokenClient.class,
     DelegatedLoggingSpanTestExporterProvider.class, BatchHelperUtil.class,
     TraceComponentManager.class, ProcessorComponentService.class }, applicationSharedRuntimeLibs = {
-        "org.apache.derby:derby", "com.avioconsulting.mule:mule-opentelemetry-batch-legacy-adapter",
+        "org.apache.derby:derby", "com.avioconsulting.mule:mule-opentelemetry-batch-runtime-adapter",
         "com.avioconsulting.mule:mule-opentelemetry-module-api" })
 public abstract class AbstractMuleArtifactTraceTest extends MuleArtifactFunctionalTestCase {
 

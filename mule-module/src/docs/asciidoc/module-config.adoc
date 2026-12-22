@@ -14,7 +14,10 @@ To use this extension, add following dependency to your mule application project
 
 <1> The latest version of the module as published on https://search.maven.org/search?q=g:com.avioconsulting.mule%20a:mule-opentelemetry-module[Maven Central].
 
+WARNING: Starting 2.13.x, the minimum Mule Runtime version supported has changed to 4.6.5. For older Mule Runtime versions, use module version upto 2.12.x.
+
 WARNING: Dependency group id for 1.x is `com.avioconsulting`, while for 2.x is `com.avioconsulting.mule`.
+
 
 NOTE: This module supports OpenTelemetry *Traces*. Logs are _not_ supported, yet.
 
@@ -41,10 +44,7 @@ In mule-maven-plugin, add/update an additional dependencies block to include bat
                 <additionalDependencies>
                       <dependency>
                         <groupId>com.avioconsulting.mule</groupId>
-<!--                    Mule Runtime 4.5+-->
                         <artifactId>mule-opentelemetry-batch-runtime-adapter</artifactId>
-<!--                    For Mule Runtime 4.3/4.4, use legacy adapter-->                             // <1>
-<!--                    <artifactId>mule-opentelemetry-batch-legacy-adapter</artifactId>-->
                         <version>${mule-opentelemetry-module-version}</version>
                     </dependency>
                 </additionalDependencies>

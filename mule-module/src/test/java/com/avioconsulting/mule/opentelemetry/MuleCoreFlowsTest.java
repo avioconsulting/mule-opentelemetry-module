@@ -27,7 +27,7 @@ public class MuleCoreFlowsTest extends AbstractMuleArtifactTraceTest {
     await().untilAsserted(() -> assertThat(spanQueue)
         .hasSize(3));
     assertThat(spanQueue).anySatisfy(span -> assertThat(span).extracting("spanName", "spanKind", "spanStatus")
-        .containsExactlyInAnyOrder("mule-core-error-flow", "INTERNAL", "ERROR"));
+        .containsExactly("mule-core-error-flow", "SERVER", "ERROR"));
   }
 
   @Test
@@ -42,7 +42,7 @@ public class MuleCoreFlowsTest extends AbstractMuleArtifactTraceTest {
     assertThat(spanQueue)
         .anySatisfy(span -> assertThat(span).as("Parent flow with on-error-continue to suppress exception")
             .extracting("spanName", "spanKind", "spanStatus")
-            .containsExactlyInAnyOrder("mule-core-call-error-flow", "INTERNAL", "UNSET"));
+            .containsExactly("mule-core-call-error-flow", "SERVER", "UNSET"));
   }
 
   @Test
